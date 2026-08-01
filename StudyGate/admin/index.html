@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة التحكم - StudyGate</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/lucide-static@0.344.0/font/lucide.min.css"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <!-- ========================================= -->
+    <!-- شاشة تسجيل الدخول -->
+    <!-- ========================================= -->
+    <div class="login-screen" id="loginScreen">
+      <div class="login-box">
+        <div class="login-logo">Study<span>Gate</span></div>
+        <div class="login-sub">لوحة الإدارة</div>
+
+        <div class="login-form">
+          <div class="form-field">
+            <label><i class="lucide lucide-mail"></i> البريد الإلكتروني</label>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="admin@studygate.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-field">
+            <label><i class="lucide lucide-lock"></i> كلمة المرور</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="كلمة المرور"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <div class="login-error" id="loginError"></div>
+
+          <button class="login-btn" id="loginBtn">
+            <i class="lucide lucide-log-in"></i> تسجيل الدخول
+          </button>
+        </div>
+
+        <div class="login-footer">StudyGate &copy; 2025</div>
+      </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- لوحة التحكم (مخفية حتى تسجيل الدخول) -->
+    <!-- ========================================= -->
+    <div class="layout" id="dashboardLayout" style="display: none">
+      <!-- الشريط الجانبي -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-logo">Study<span>Gate</span></div>
+          <div class="brand-sub">لوحة الإدارة</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-link active" data-tab="dashboard">
+            <i class="lucide lucide-layout-dashboard"></i>
+            <span>الرئيسية</span>
+          </a>
+          <a href="#" class="nav-link" data-tab="orders">
+            <i class="lucide lucide-file-text"></i>
+            <span>الطلبات</span>
+            <span class="nav-badge" id="navBadge">0</span>
+          </a>
+          <a href="#" class="nav-link" data-tab="stats">
+            <i class="lucide lucide-bar-chart-3"></i>
+            <span>التقارير</span>
+          </a>
+          <a href="#" class="nav-link" data-tab="settings">
+            <i class="lucide lucide-settings"></i>
+            <span>الإعدادات</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="admin-info">
+            <div class="admin-avatar" id="adminInitial">A</div>
+            <div class="admin-name" id="adminName">المدير</div>
+          </div>
+          <button class="logout-btn" id="logoutBtn">
+            <i class="lucide lucide-log-out"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- المحتوى الرئيسي -->
+      <main class="main-content">
+        <!-- علامة التبويب: الرئيسية -->
+        <section class="tab-content active" id="tab-dashboard">
+          <header class="page-header">
+            <h2>نظرة عامة</h2>
+            <p>ملخص سريع لأداء المنصة</p>
+          </header>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrap" style="background: #eff6ff">
+                <i class="lucide lucide-file-text" style="color: #3b82f6"></i>
+              </div>
+              <div class="stat-details">
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-desc">إجمالي الطلبات</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap" style="background: #fef3c7">
+                <i class="lucide lucide-circle" style="color: #d97706"></i>
+              </div>
+              <div class="stat-details">
+                <div class="stat-value" id="newCount">0</div>
+                <div class="stat-desc">جديد</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap" style="background: #ede9fe">
+                <i class="lucide lucide-clock" style="color: #7c3aed"></i>
+              </div>
+              <div class="stat-details">
+                <div class="stat-value" id="progressCount">0</div>
+                <div class="stat-desc">قيد المعالجة</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrap" style="background: #d1fae5">
+                <i
+                  class="lucide lucide-check-circle"
+                  style="color: #059669"
+                ></i>
+              </div>
+              <div class="stat-details">
+                <div class="stat-value" id="doneCount">0</div>
+                <div class="stat-desc">مكتمل</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="card flex-2">
+              <div class="card-head"><h3>توزيع الخدمات</h3></div>
+              <div class="card-body" id="serviceSummary">
+                <p style="color: #94a3b8">جاري التحميل...</p>
+              </div>
+            </div>
+            <div class="card flex-1">
+              <div class="card-head"><h3>آخر الطلبات</h3></div>
+              <div class="card-body" id="recentOrders">
+                <p style="color: #94a3b8">جاري التحميل...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- علامة التبويب: الطلبات -->
+        <section class="tab-content" id="tab-orders">
+          <header class="page-header">
+            <h2>إدارة الطلبات</h2>
+            <div class="header-actions">
+              <button class="btn-outline" id="refreshBtn">
+                <i class="lucide lucide-refresh-cw"></i> تحديث
+              </button>
+              <button class="btn-primary" id="exportBtn">
+                <i class="lucide lucide-download"></i> تصدير CSV
+              </button>
+            </div>
+          </header>
+
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <i class="lucide lucide-search"></i>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="بحث في الطلبات..."
+              />
+            </div>
+            <select id="statusFilter">
+              <option value="">جميع الحالات</option>
+              <option value="جديد">جديد</option>
+              <option value="قيد المعالجة">قيد المعالجة</option>
+              <option value="مكتمل">مكتمل</option>
+            </select>
+            <select id="serviceFilter">
+              <option value="">جميع الخدمات</option>
+              <option value="تسجيل مع شهادة بكالوريا">تسجيل مع شهادة</option>
+              <option value="تسجيل بدون شهادة بكالوريا + اختبار ATB">
+                تسجيل بدون شهادة
+              </option>
+              <option value="اختبار لغة">اختبار لغة</option>
+            </select>
+          </div>
+
+          <div class="table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الاسم</th>
+                  <th>الإيميل</th>
+                  <th>الهاتف</th>
+                  <th>المحافظة</th>
+                  <th>الخدمة</th>
+                  <th>السعر</th>
+                  <th>الحالة</th>
+                  <th>التاريخ</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <tr>
+                  <td colspan="10" style="text-align: center; padding: 40px">
+                    جاري تحميل البيانات...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- علامة التبويب: التقارير -->
+        <section class="tab-content" id="tab-stats">
+          <header class="page-header"><h2>التقارير والإحصائيات</h2></header>
+          <div class="card">
+            <div class="card-head"><h3>ملخص الخدمات</h3></div>
+            <div class="card-body" id="statsContent">
+              <p style="color: #94a3b8">جاري التحميل...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- علامة التبويب: الإعدادات -->
+        <section class="tab-content" id="tab-settings">
+          <header class="page-header"><h2>الإعدادات</h2></header>
+          <div class="card">
+            <div class="card-head"><h3>معلومات المسؤول</h3></div>
+            <div class="card-body">
+              <p><strong>الإيميل:</strong> <span id="settingsEmail">-</span></p>
+              <p><strong>الدور:</strong> مدير النظام</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- نافذة التفاصيل -->
+    <div class="modal" id="detailModal">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3>تفاصيل الطلب</h3>
+          <button class="modal-close" id="closeModal">
+            <i class="lucide lucide-x"></i>
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

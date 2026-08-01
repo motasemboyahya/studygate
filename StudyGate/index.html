@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>StudyGate - التسجيل في UoPeople</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/lucide-static@0.344.0/font/lucide.min.css"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <div class="form-wrapper">
+      <aside class="form-sidebar">
+        <div>
+          <div class="sidebar-logo">Study<span>Gate</span></div>
+          <div class="sidebar-subtitle">بوابتك للتسجيل في جامعة UoPeople</div>
+          <div class="pricing-box">
+            <h4><i class="lucide lucide-tag"></i> الأسعار</h4>
+            <div class="price-item">
+              <span class="price-label">تسجيل مع شهادة بكالوريا</span>
+              <span class="price-amount">30,000</span>
+            </div>
+            <div class="price-item">
+              <span class="price-label">تسجيل بدون شهادة + اختبار ATB</span>
+              <span class="price-amount">50,000</span>
+            </div>
+            <div class="price-item">
+              <span class="price-label">اختبار لغة</span>
+              <span class="price-amount">50,000</span>
+            </div>
+          </div>
+          <div class="sidebar-info">
+            <h3>لماذا StudyGate؟</h3>
+            <div class="info-item">
+              <i class="lucide lucide-shield-check"></i>
+              <span>بياناتك محمية ولا تشارك مع أي جهة.</span>
+            </div>
+            <div class="info-item">
+              <i class="lucide lucide-clock"></i>
+              <span>نرد على طلبك خلال 24 ساعة.</span>
+            </div>
+            <div class="info-item">
+              <i class="lucide lucide-headphones"></i>
+              <span>دعم كامل باللغة العربية.</span>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          StudyGate &copy; 2025 - بوابتك للدراسة الجامعية العالمية
+        </div>
+      </aside>
+
+      <main class="form-main">
+        <h2>نموذج التسجيل في UoPeople</h2>
+        <p class="subtitle">
+          حدد الخدمة وأكمل البيانات للبدء في إجراءات التسجيل
+        </p>
+
+        <div class="service-selector" id="serviceSelector">
+          <div
+            class="service-option selected"
+            data-service="تسجيل مع شهادة بكالوريا"
+            data-price="30,000"
+          >
+            <i class="lucide lucide-graduation-cap"></i>
+            <div class="svc-title">تسجيل مع شهادة بكالوريا</div>
+            <div class="svc-price">30,000</div>
+          </div>
+          <div
+            class="service-option"
+            data-service="تسجيل بدون شهادة بكالوريا + اختبار ATB"
+            data-price="50,000"
+          >
+            <i class="lucide lucide-file-check"></i>
+            <div class="svc-title">تسجيل بدون شهادة + ATB</div>
+            <div class="svc-price">50,000</div>
+          </div>
+          <div
+            class="service-option"
+            data-service="اختبار لغة"
+            data-price="50,000"
+          >
+            <i class="lucide lucide-languages"></i>
+            <div class="svc-title">اختبار لغة</div>
+            <div class="svc-price">50,000</div>
+          </div>
+        </div>
+
+        <form id="professionalForm" novalidate>
+          <input
+            type="hidden"
+            name="service"
+            id="hiddenService"
+            value="تسجيل مع شهادة بكالوريا"
+          />
+          <input type="hidden" name="price" id="hiddenPrice" value="30,000" />
+
+          <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <span class="progress-text" id="progressText">0% مكتمل</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label
+                ><i class="lucide lucide-user"></i> الاسم الكامل
+                <span class="required-dot">*</span></label
+              >
+              <input
+                type="text"
+                id="fullName"
+                placeholder="أدخل اسمك الكامل"
+                required
+                minlength="6"
+              />
+              <span class="error-message" id="nameError"></span>
+            </div>
+            <div class="form-group">
+              <label
+                ><i class="lucide lucide-mail"></i> البريد الإلكتروني
+                <span class="required-dot">*</span></label
+              >
+              <input
+                type="email"
+                id="email"
+                placeholder="example@mail.com"
+                required
+              />
+              <span class="error-message" id="emailError"></span>
+            </div>
+            <div class="form-group">
+              <label
+                ><i class="lucide lucide-phone"></i> رقم واتساب
+                <span class="required-dot">*</span></label
+              >
+              <input
+                type="tel"
+                id="phone"
+                placeholder="+963 9XX XXX XXX"
+                required
+              />
+              <span class="error-message" id="phoneError"></span>
+            </div>
+            <div class="form-group">
+              <label
+                ><i class="lucide lucide-map-pin"></i> المحافظة
+                <span class="required-dot">*</span></label
+              >
+              <select name="governorate" id="governorate" required>
+                <option value="" disabled selected>اختر المحافظة</option>
+                <option>دمشق</option>
+                <option>ريف دمشق</option>
+                <option>حلب</option>
+                <option>حمص</option>
+                <option>حماة</option>
+                <option>اللاذقية</option>
+                <option>طرطوس</option>
+                <option>إدلب</option>
+                <option>درعا</option>
+                <option>السويداء</option>
+                <option>دير الزور</option>
+                <option>الحسكة</option>
+                <option>الرقة</option>
+                <option>القنيطرة</option>
+              </select>
+              <span class="error-message" id="governorateError"></span>
+            </div>
+            <div class="form-group">
+              <label><i class="lucide lucide-calendar"></i> العمر</label>
+              <input
+                type="number"
+                id="age"
+                placeholder="20"
+                min="16"
+                max="99"
+              />
+              <span class="error-message" id="ageError"></span>
+            </div>
+            <div class="form-group">
+              <label
+                ><i class="lucide lucide-file-text"></i> هل لديك شهادة بكالوريا؟
+                <span class="required-dot">*</span></label
+              >
+              <select name="has_bac" id="hasBac" required>
+                <option value="" disabled selected>اختر</option>
+                <option>نعم</option>
+                <option>لا</option>
+              </select>
+              <span class="error-message" id="hasBacError"></span>
+            </div>
+            <div class="form-group">
+              <label
+                ><i class="lucide lucide-globe"></i> مستوى اللغة الإنجليزية
+                <span class="required-dot">*</span></label
+              >
+              <select name="english_lvl" id="englishLvl" required>
+                <option value="" disabled selected>اختر المستوى</option>
+                <option>مبتدئ</option>
+                <option>متوسط</option>
+                <option>متقدم</option>
+              </select>
+              <span class="error-message" id="englishLvlError"></span>
+            </div>
+            <div class="form-group full">
+              <label
+                ><i class="lucide lucide-message-square"></i> ملاحظات
+                إضافية</label
+              >
+              <textarea
+                id="notes"
+                rows="3"
+                placeholder="أي تفاصيل تود إضافتها..."
+              ></textarea>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-submit">
+            <i class="lucide lucide-send"></i> إرسال الطلب
+          </button>
+
+          <div class="success-message" id="formSuccess" style="display: none">
+            <span id="successText"></span>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
